@@ -1,0 +1,22 @@
+h1{
+
+    text-align: center;
+}
+.container{
+    margin: 0 auto;
+width: 600px;
+height: 100vh;  
+
+display: flex;
+flex-wrap: wrap;            /* boxes that don't fit in the 500px move to a new line */
+justify-content: space-evenly;
+align-content: flex-start;  /* keep rows together at the top instead of spreading over 100vh */
+gap: 10px;
+
+}
+.container >div{
+background-color: #9fc5f8;
+flex-shrink: 0;             /* keep boxes at 150px instead of squeezing them to fit */
+ width: 150px ;
+height: 150px;   
+}
