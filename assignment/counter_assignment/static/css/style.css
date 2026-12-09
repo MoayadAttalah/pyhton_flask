@@ -1,0 +1,10 @@
+h1 ,h2{
+
+text-align: center;
+color: blue;
+
+}
+.buttons{
+    display: flex;
+    justify-content: space-evenly;
+}
