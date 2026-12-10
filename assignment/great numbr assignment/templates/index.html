@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+  <h1>welcom to the  great number game! </h1>
+  <h2>Iam thinking of a number between 1 and 100</h2>
+  <p>take a guess!</p>
+    <div class="container">
+      {% if post %}
+        
+      
+      {% if result==0 %}
+      <div class="result" style="background-color: green;">
+       <p>{{session.random_num}} was the number</p>
+       <br>
+       <button><a href="/destroy_sesstion">play again</a></button>
+       </div>
+       {% elif result==1 %}
+       <div class="result" style="background-color: red;">
+         <p>too high !</p>
+         </div>
+         {% else %}
+         <div class="result" style="background-color: red;">
+         <p>too low!</p>
+         </div>
+          
+      {% endif %}
+    {% endif %}
+     <form action="/" method="post">
+    <input type="number" name="user_guess" min="1" max="100" placeholder="number here" required>
+    <br>
+    <input type="submit" value="Submit">
+  </form>
+         </div>
+
+    
+ 
+  </body>
+</html>
