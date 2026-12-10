@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja Gold</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+
+<div class="max-w-5xl mx-auto p-6 space-y-6">
+  <h1 class="text-3xl font-bold text-center text-amber-600">Ninja Gold</h1>
+
+  <div class="gold bg-white rounded-xl shadow p-4 flex justify-between gap-3">
+    
+    <p class="text-lg font-semibold">Your Gold:
+      <span class="ml-2 inline-block ">{{gold_value}}</span>
+    </p>
+    <button><a href="/restart" target="_self" class= "bg-amber-500 text-white  hover:bg-amber-600 transition font-semibold py-2 px-4 rounded-lg "> restart</a></button>
+  </div>
+
+  <div class="forms grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="methods bg-white rounded-xl shadow p-5 text-center flex flex-col items-center gap-2">
+      <h2 class="text-xl font-bold">Farm</h2>
+      <p class="text-sm text-slate-500">(earns 10-20 golds)</p>
+      <form action="/process_money" method="post" class="mt-2">
+        <input type="hidden" name="place" value="Farm" />
+        <input type="submit" value="Find Gold!"
+          class="cursor-pointer px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600 transition" />
+      </form>
+    </div>
+    <div class="methods bg-white rounded-xl shadow p-5 text-center flex flex-col items-center gap-2">
+      <h2 class="text-xl font-bold">Cave</h2>
+      <p class="text-sm text-slate-500">(earns 5-10 golds)</p>
+      <form action="/process_money" method="post" class="mt-2">
+        <input type="hidden" name="place" value="Cave" />
+        <input type="submit" value="Find Gold!"
+          class="cursor-pointer px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600 transition" />
+      </form>
+    </div>
+    <div class="methods bg-white rounded-xl shadow p-5 text-center flex flex-col items-center gap-2">
+      <h2 class="text-xl font-bold">House</h2>
+      <p class="text-sm text-slate-500">(earns 2-5 golds)</p>
+      <form action="/process_money" method="post" class="mt-2">
+        <input type="hidden" name="place" value="House" />
+        <input type="submit" value="Find Gold!"
+          class="cursor-pointer px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600 transition" />
+      </form>
+    </div>
+    <div class="methods bg-white rounded-xl shadow p-5 text-center flex flex-col items-center gap-2">
+      <h2 class="text-xl font-bold">Casino</h2>
+      <p class="text-sm text-slate-500">(earns/takes 0-50 golds)</p>
+      <form action="/process_money" method="post" class="mt-2">
+        <input type="hidden" name="place" value="Casino" />
+        <input type="submit" value="Find Gold!"
+          class="cursor-pointer px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600 transition" />
+      </form>
+    </div>
+  </div>
+
+  <div class="activites bg-white rounded-xl shadow p-4">
+    <p class="text-lg font-semibold mb-2">Activities</p>
+    <div class="h-48 overflow-y-auto rounded-md border border-slate-200 bg-slate-50 p-3 text-sm space-y-1">
+      <ul>
+         
+          <li>{{message}}</li>
+           
+          
+            
+       
+      </ul>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
