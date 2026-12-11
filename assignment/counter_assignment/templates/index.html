@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>counter</h1>
+    <h2>{{session.counter}}</h2>
+    <div class="buttons">
+      <form action="/" method="post">
+        <input type="hidden" value="0" name="bu_function" />
+        <button type="submit">reset counter</button>
+      </form>
+      <form action="/" method="post">
+        <input type="hidden" value="1" name="bu_function" />
+        <button type="submit">increment by one</button>
+      </form>
+      <form action="/" method="post">
+        <input type="hidden" value="3" name="bu_function" />
+        <button type="submit">increment by two</button>
+      </form>
+    </div>
+  </body>
+</html>
